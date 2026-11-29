@@ -1,0 +1,7 @@
+{
+  "name": "pr",
+  "minPassRate": 0.9,
+  "evaluators": [
+    {"evaluatorId": "Builtin.Helpfulness", "minScore": 0.7}
+  ]
+}

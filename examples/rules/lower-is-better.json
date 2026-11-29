@@ -1,0 +1,8 @@
+{
+  "name": "latency-gate",
+  "minPassRate": 0.9,
+  "evaluators": [
+    {"evaluatorId": "Builtin.Correctness", "minScore": 0.7},
+    {"evaluatorId": "LatencySeconds", "maxScore": 2.0, "maxAverage": 1.2}
+  ]
+}

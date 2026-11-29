@@ -1,0 +1,3 @@
+case_id,input,expected_response
+capital,What is the capital of France?,Paris
+greeting,Say hello in Spanish.,Hola

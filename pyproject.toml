@@ -1,0 +1,138 @@
+[build-system]
+# Plain hatchling, so `pip install` works from git or a local checkout with no extra plugins.
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omni-experiments"
+dynamic = ["version"]
+description = "Run an agent over a dataset, score it with Amazon Bedrock AgentCore evaluators, and record the run in Amazon CloudWatch Omni Experiments."
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{name = "Amazon Web Services"}]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "boto3>=1.44.14",
+    "botocore>=1.44.14",
+    "bedrock-agentcore[datasets]>=1.25",
+    "pyyaml",
+]
+requires-python = ">=3.10"
+
+[project.urls]
+Homepage = "https://github.com/aws-observability/cloudwatch-omni-experiments-sdk-python"
+Source = "https://github.com/aws-observability/cloudwatch-omni-experiments-sdk-python"
+Issues = "https://github.com/aws-observability/cloudwatch-omni-experiments-sdk-python/issues"
+
+[project.scripts]
+experiments = "omni_experiments.cli:main"
+# The same command under the package name, in case another tool installs an `experiments`.
+omni-experiments = "omni_experiments.cli:main"
+
+[tool.hatch.version]
+path = "src/omni_experiments/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omni_experiments"]
+
+[tool.hatch.envs.default]
+dependencies = [
+    "coverage[toml]",
+    "pytest>=8.0",
+    "pyrefly",
+]
+
+[tool.hatch.envs.hatch-test]
+dependencies = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "pytest-xdist>=3.0",
+    "coverage[toml]>=7.0",
+    "pyyaml",
+    "bedrock-agentcore[datasets]>=1.25",
+    "boto3>=1.44.14",
+    "botocore>=1.44.14",
+]
+
+[tool.hatch.envs.hatch-static-analysis]
+
+[tool.hatch.envs.hatch-build]
+dependencies = ["pip"]
+
+[tool.hatch.envs.default.scripts]
+typing = [
+    "pyrefly check src/omni_experiments tests tests_integ examples",
+]
+
+[tool.pytest.ini_options]
+addopts = ["--durations=5", "--color=yes"]
+# tests_integ/ calls real services and is opt-in: run it with `hatch test tests_integ`.
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source_pkgs = ["omni_experiments"]
+branch = true
+parallel = true
+
+[tool.coverage.paths]
+omni_experiments = ["src/omni_experiments"]
+test = ["tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "no cov",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+show_missing = true
+fail_under = 90
+
+[tool.ruff]
+line-length = 100
+exclude = [
+    ".hatch_venv",
+    "**/.hatch_venv/**",
+]
+
+[tool.ruff.lint]
+ignore = [
+    # Error messages here are the user-facing product (CLI stderr, ApiError text) and are
+    # written inline on purpose; assigning each to a variable first adds noise, not safety.
+    "EM101", "EM102", "TRY003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# The CLI prints by design.
+"src/omni_experiments/cli.py" = ["T201"]
+# Tests use plain asserts, compound asserts, magic numbers and stdlib-shaped overrides.
+# They also reach into private helpers, import lazily, and take fixtures only for their effect.
+"tests/**/*" = [
+    "S101", "PT018", "PLR2004", "ARG001", "ARG002", "A002", "TID252", "SLF001", "PLC0415",
+    "FBT001", "FBT002", "TC001", "TC003", "TRY301",
+]
+"tests_integ/**/*" = [
+    "S101", "PT018", "PLR2004", "ARG001", "ARG002", "A002", "TID252", "SLF001", "PLC0415",
+    "FBT001", "FBT002", "TC001", "TC003", "TRY301",
+]
+# Examples are scripts a reader runs, not package modules.
+"examples/**/*" = ["T201", "INP001"]
+
+[tool.pyrefly]
+preset = "strict"
+# `tests` is a package (tests import `.helpers`), so the project root must be an import root too.
+search-path = ["src", "."]
+# `typing.override` needs Python 3.12 and the package supports 3.10, so tests that subclass
+# stdlib/fake classes skip this one check. It stays on for src/.
+[[tool.pyrefly.sub-config]]
+matches = "tests*/**"
+
+[tool.pyrefly.sub-config.errors]
+missing-override-decorator = false

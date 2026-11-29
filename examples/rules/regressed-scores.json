@@ -1,0 +1,11 @@
+{
+  "name": "no-regressed-scores",
+  "scoreDirections": {"LatencySeconds": "LOWER_IS_BETTER"},
+  "caseCriteria": [
+    {"evaluator": {"evaluatorId": "Builtin.Correctness", "threshold": {"minScore": 0.7}}}
+  ],
+  "gates": [
+    {"metric": {"passRate": {}}, "bound": {"min": 0.9}},
+    {"metric": {"regressedScores": {}}}
+  ]
+}

@@ -1,0 +1,26 @@
+# Optional local hooks: `pip install pre-commit && pre-commit install --hook-type pre-commit
+# --hook-type pre-push`. CI runs the same checks, so these only catch problems sooner.
+repos:
+  - repo: local
+    hooks:
+      # On commit: format and lint (fixes what it can).
+      - id: hatch-fmt
+        name: format and lint (hatch fmt)
+        entry: hatch fmt
+        language: system
+        types: [python]
+        pass_filenames: false
+        stages: [pre-commit]
+      # On push: types and the unit tests with the coverage floor.
+      - id: hatch-typing
+        name: type check (pyrefly)
+        entry: hatch run typing
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+      - id: hatch-test
+        name: unit tests with coverage
+        entry: hatch test --cover
+        language: system
+        pass_filenames: false
+        stages: [pre-push]

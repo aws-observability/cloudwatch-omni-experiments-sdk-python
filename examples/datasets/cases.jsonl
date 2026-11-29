@@ -1,0 +1,4 @@
+{"case_id": "capital", "input": "What is the capital of France?", "expected_response": "Paris"}
+{"case_id": "refund-policy", "input": "Can I return an opened item?", "assertions": ["Mentions the 30-day return window"]}
+{"case_id": "weather-tool", "input": "What's the weather in Paris?", "expected_trajectory": ["get_weather"]}
+{"case_id": "follow-up", "turns": [{"input": "My order number is 1234."}, {"input": "What was my order number?", "expected_response": "1234"}]}

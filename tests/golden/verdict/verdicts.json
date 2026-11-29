@@ -1,0 +1,6184 @@
+{
+ "description": "Golden cases for the Experiments verdict, ported from the service's own unit tests. See README.md.",
+ "schemaVersion": 1,
+ "cases": [
+  {
+   "name": "passes",
+   "source": "case status follows the case status rules",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.8
+     },
+     {
+      "evaluatorId": "tone",
+      "label": "polite"
+     }
+    ]
+   },
+   "expected": {
+    "status": "PASSED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "low score fails",
+   "source": "case status follows the case status rules",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.5
+     },
+     {
+      "evaluatorId": "tone",
+      "label": "polite"
+     }
+    ]
+   },
+   "expected": {
+    "status": "FAILED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "wrong label fails",
+   "source": "case status follows the case status rules",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.8
+     },
+     {
+      "evaluatorId": "tone",
+      "label": "rude"
+     }
+    ]
+   },
+   "expected": {
+    "status": "FAILED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "no rule completed",
+   "source": "case status follows the case status rules",
+   "kind": "case",
+   "rule": null,
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.8
+     },
+     {
+      "evaluatorId": "tone",
+      "label": "polite"
+     }
+    ]
+   },
+   "expected": {
+    "status": "COMPLETED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "timed out kept",
+   "source": "case status follows the case status rules",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "TIMED_OUT",
+    "statusReason": "TURN_TIME_LIMIT"
+   },
+   "expected": {
+    "status": "TIMED_OUT",
+    "statusReason": "TURN_TIME_LIMIT"
+   }
+  },
+  {
+   "name": "missing criterion evaluator",
+   "source": "a missing criterion evaluator is not scored, never failed",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.1
+     }
+    ]
+   },
+   "expected": {
+    "status": "NOT_SCORED",
+    "statusReason": "EVALUATOR_ERROR"
+   }
+  },
+  {
+   "name": "outside criteria pass",
+   "source": "evaluators in no criterion never affect the status",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.9
+     }
+    ]
+   },
+   "expected": {
+    "status": "PASSED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "outside criteria fail",
+   "source": "evaluators in no criterion never affect the status",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.1
+     }
+    ]
+   },
+   "expected": {
+    "status": "FAILED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "errored outside criteria",
+   "source": "evaluators in no criterion never affect the status",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.9
+     },
+     {
+      "evaluatorId": "tone",
+      "error": {
+       "code": "SCORING_THROTTLED"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "PASSED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "no rule nothing scored",
+   "source": "evaluators in no criterion never affect the status",
+   "kind": "case",
+   "rule": null,
+   "case": {
+    "executionStatus": "COMPLETED"
+   },
+   "expected": {
+    "status": "COMPLETED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "no criteria passes",
+   "source": "with no case criteria a case that did not error passes",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED"
+   },
+   "expected": {
+    "status": "PASSED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "no criteria passes low",
+   "source": "with no case criteria a case that did not error passes",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.1
+     },
+     {
+      "evaluatorId": "tone",
+      "label": "rude"
+     }
+    ]
+   },
+   "expected": {
+    "status": "PASSED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "no criteria target error",
+   "source": "with no case criteria a case that did not error passes",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "TARGET_ERROR",
+    "statusReason": "INVOCATION_FAILED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.1
+     }
+    ]
+   },
+   "expected": {
+    "status": "TARGET_ERROR",
+    "statusReason": "INVOCATION_FAILED"
+   }
+  },
+  {
+   "name": "scoring error code is reason",
+   "source": "a scoring error's code becomes the reason",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "case": {
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "correctness",
+      "score": 0.8
+     },
+     {
+      "evaluatorId": "tone",
+      "error": {
+       "code": "SCORING_THROTTLED"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "NOT_SCORED",
+    "statusReason": "SCORING_THROTTLED"
+   }
+  },
+  {
+   "name": "passes when every gate holds",
+   "source": "a completed run passes when every gate holds",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.2
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED",
+    "verdictReasonCode": "PASSED",
+    "verdictReason": "all checks passed",
+    "summary": {
+     "passRate": 0.5
+    },
+    "noDecisive": true
+   }
+  },
+  {
+   "name": "undeclared cases are not run",
+   "source": "undeclared cases count as not run and lower the pass rate",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "declaredCaseCount": 4,
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    }
+   ],
+   "expected": {
+    "summary": {
+     "casesTotal": 4,
+     "notRun": 3,
+     "passRate": 0.25
+    },
+    "verdict": "FAILED",
+    "verdictReasonCode": "PASS_RATE_BELOW_MIN",
+    "verdictReason": "pass rate 25% (required 90%)",
+    "decisiveMetric": {
+     "passRate": {}
+    }
+   }
+  },
+  {
+   "name": "implicit not-scored gate first",
+   "source": "the implicit not-scored gate is checked first",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.0
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "NOT_SCORED_RATE_ABOVE_MAX",
+    "verdictReason": "not-scored rate 50% (maximum 5%)",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "max": 0.05
+      },
+      "decisive": true
+     },
+     {
+      "metric": {
+       "passRate": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "explicit not-scored gate at its position",
+   "source": "an explicit not-scored gate is checked at its position, and every gate is reported",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "max": 0.1
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.95
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "PASS_RATE_BELOW_MIN",
+    "checks": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "passed": false,
+      "decisive": true
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "passed": false,
+      "decisive": false
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "passed": false,
+      "decisive": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "first failing gate decides",
+   "source": "the first failing gate in list order decides",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.95
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.2
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "AVERAGE_BELOW_MIN",
+    "verdictReason": "correctness average 0.550 (required 0.950)",
+    "checks": [
+     {
+      "decisive": false
+     },
+     {
+      "decisive": true
+     },
+     {
+      "decisive": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "reordered gates",
+   "source": "the first failing gate in list order decides",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.95
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.2
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "PASS_RATE_BELOW_MIN"
+   }
+  },
+  {
+   "name": "min average gate",
+   "source": "the min average gate",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.0
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.95
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "AVERAGE_BELOW_MIN",
+    "verdictReason": "correctness average 0.900 (required 0.950)",
+    "checks": [
+     {},
+     {},
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "observed": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "name": "pass rate without a passRate gate",
+   "source": "the pass rate is computed whenever there is a rule, with or without a passRate gate",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.1
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.2
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "summary": {
+     "passRate": 0.5
+    },
+    "verdict": "PASSED",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "pass rate max",
+   "source": "a bound against the metric's direction is evaluated as given",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "max": 0.4
+      }
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "min": 0.2
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.2
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "checks": [
+     {
+      "passed": false
+     },
+     {
+      "passed": false
+     }
+    ],
+    "verdictReasonCode": "PASS_RATE_BELOW_MIN",
+    "verdictReason": "pass rate 50% (maximum 40%)"
+   }
+  },
+  {
+   "name": "not-scored min",
+   "source": "a bound against the metric's direction is evaluated as given",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "min": 0.2
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "max": 0.4
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.2
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "verdictReason": "not-scored rate 0% (minimum 20%)"
+   }
+  },
+  {
+   "name": "average max",
+   "source": "an average max gate fails with AVERAGE_ABOVE_MAX",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "max": 0.5
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.2
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "AVERAGE_ABOVE_MAX",
+    "verdictReason": "correctness average 0.550 (maximum 0.500)"
+   }
+  },
+  {
+   "name": "stopped run did not finish",
+   "source": "a stopped run with a rule did not finish, with no decisive check",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "runStatus": "DID_NOT_FINISH",
+   "statusReason": "STOPPED",
+   "declaredCaseCount": 10,
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.1
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    }
+   ],
+   "expected": {
+    "verdict": "DID_NOT_FINISH",
+    "verdictReasonCode": "STOPPED",
+    "verdictReason": "run did not finish (STOPPED)",
+    "noDecisive": true,
+    "checkCount": 2,
+    "summary": {
+     "passRate": 0.0,
+     "casesDone": 1
+    }
+   }
+  },
+  {
+   "name": "running run has no verdict",
+   "source": "a running run shows its checks with no verdict",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "runStatus": "RUNNING",
+   "declaredCaseCount": 10,
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    }
+   ],
+   "expected": {
+    "verdict": null,
+    "verdictReasonCode": null,
+    "checkCount": 2,
+    "noDecisive": true
+   }
+  },
+  {
+   "name": "no rule no verdict",
+   "source": "a run without a rule has no verdict or pass rate",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": null,
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    }
+   ],
+   "expected": {
+    "verdict": null,
+    "summaryAbsent": [
+     "passRate"
+    ],
+    "checkCount": 0,
+    "metrics": {
+     "correctness": {
+      "average": 0.9
+     }
+    }
+   }
+  },
+  {
+   "name": "scores of cases that did not complete",
+   "source": "scores on cases that didn't complete don't count in metrics",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": null,
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "TIMED_OUT",
+     "statusReason": "TURN_TIME_LIMIT",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.1
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "metrics": {
+     "correctness": {
+      "average": 0.9,
+      "scoredCount": 1
+     }
+    }
+   }
+  },
+  {
+   "name": "label overflow",
+   "source": "label counts keep the sixteen most frequent and sum the rest under overflow",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": null,
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l00"
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l00"
+      }
+     ],
+     "caseId": "k2"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l00"
+      }
+     ],
+     "caseId": "k3"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l01"
+      }
+     ],
+     "caseId": "k4"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l01"
+      }
+     ],
+     "caseId": "k5"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l02"
+      }
+     ],
+     "caseId": "k6"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l03"
+      }
+     ],
+     "caseId": "k7"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l04"
+      }
+     ],
+     "caseId": "k8"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l05"
+      }
+     ],
+     "caseId": "k9"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l06"
+      }
+     ],
+     "caseId": "k10"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l07"
+      }
+     ],
+     "caseId": "k11"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l08"
+      }
+     ],
+     "caseId": "k12"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l09"
+      }
+     ],
+     "caseId": "k13"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l10"
+      }
+     ],
+     "caseId": "k14"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l11"
+      }
+     ],
+     "caseId": "k15"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l12"
+      }
+     ],
+     "caseId": "k16"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l13"
+      }
+     ],
+     "caseId": "k17"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l14"
+      }
+     ],
+     "caseId": "k18"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l15"
+      }
+     ],
+     "caseId": "k19"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l16"
+      }
+     ],
+     "caseId": "k20"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "l17"
+      }
+     ],
+     "caseId": "k21"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "overflow"
+      }
+     ],
+     "caseId": "k22"
+    }
+   ],
+   "expected": {
+    "metrics": {
+     "tone": {
+      "labelCounts": {
+       "l00": 3,
+       "l01": 2,
+       "overflow": 3,
+       "l02": 1,
+       "l03": 1,
+       "l04": 1,
+       "l05": 1,
+       "l06": 1,
+       "l07": 1,
+       "l08": 1,
+       "l09": 1,
+       "l10": 1,
+       "l11": 1,
+       "l12": 1,
+       "l13": 1,
+       "l14": 1,
+       "l15": 1
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "empty run",
+   "source": "an empty run fails the min pass rate with no observed value",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [],
+   "expected": {
+    "verdict": "FAILED",
+    "verdictReasonCode": "PASS_RATE_BELOW_MIN",
+    "verdictReason": "pass rate none (required 90%)",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "passed": true
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "observedAbsent": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "gates only",
+   "source": "with no case criteria a case that did not error passes",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ],
+     "caseId": "k1"
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.7
+      }
+     ],
+     "caseId": "k2"
+    }
+   ],
+   "expected": {
+    "summary": {
+     "passRate": 1.0
+    },
+    "verdict": "PASSED",
+    "metricsAbsent": {
+     "correctness": [
+      "passedCount"
+     ],
+     "tone": [
+      "passedCount"
+     ]
+    }
+   }
+  },
+  {
+   "name": "without a control, unchanged",
+   "source": "a run without a control takes the existing path, unchanged",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.8
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 8
+    }
+   },
+   "expected": {
+    "verdictReasonCode": "PASS_RATE_BELOW_MIN",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "max": 0.05
+      },
+      "observed": 0.0,
+      "passed": true,
+      "decisive": false,
+      "controlObservedAbsent": true,
+      "deltaAbsent": true
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.9
+      },
+      "observed": 0.8,
+      "passed": false,
+      "decisive": true
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "min": 0.8
+      },
+      "observed": 0.82,
+      "passed": true,
+      "decisive": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "delta at minDelta holds",
+   "source": "a delta exactly at minDelta holds, without floating-point error",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.02,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 100,
+     "passing": 70
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 100,
+      "passing": 72
+     }
+    }
+   },
+   "expected": {
+    "verdict": "PASSED"
+   }
+  },
+  {
+   "name": "below control",
+   "source": "a vsControl gate below its minDelta fails with BELOW_CONTROL, and is decisive",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.02,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 100,
+     "passing": 81
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 100,
+      "passing": 84
+     }
+    }
+   },
+   "expected": {
+    "verdict": "FAILED",
+    "verdictReasonCode": "BELOW_CONTROL",
+    "verdictReason": "pass rate 81% vs control 84% (change -3.0 pp, required at least -2.0 pp)",
+    "decisiveCheck": {
+     "metric": {
+      "passRate": {}
+     },
+     "observed": 0.81,
+     "controlObserved": 0.84,
+     "delta": -0.03
+    },
+    "controlPassRate": 0.84
+   }
+  },
+  {
+   "name": "below control ratio",
+   "source": "a vsControl gate below its minDelta fails with BELOW_CONTROL, and is decisive",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.02,
+        "mode": "RATIO"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 100,
+     "passing": 75
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 100,
+      "passing": 80
+     }
+    }
+   },
+   "expected": {
+    "verdictReason": "pass rate 75% vs control 80% (change -6.3%, required at least -2.0%)"
+   }
+  },
+  {
+   "name": "half a point reads",
+   "source": "a vsControl gate below its minDelta fails with BELOW_CONTROL, and is decisive",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 1000,
+     "passing": 836
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 1000,
+      "passing": 840
+     }
+    }
+   },
+   "expected": {
+    "verdictReason": "pass rate 84% vs control 84% (change -0.4 pp, required at least +0.0 pp)"
+   }
+  },
+  {
+   "name": "vsControl on every metric",
+   "source": "vsControl checks carry the control's value and the delta, on every metric",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.1,
+        "mode": "RATIO"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 8
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 10,
+      "passing": 6
+     }
+    }
+   },
+   "expected": {
+    "verdict": "PASSED",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "max": 0.05
+      },
+      "controlObservedAbsent": true,
+      "deltaAbsent": true
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "controlObserved": 0.6,
+      "delta": 0.2
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "controlObserved": 0.0,
+      "delta": 0.0
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "delta": 0.10810810810810811
+     }
+    ]
+   }
+  },
+  {
+   "name": "no default unpaired gate",
+   "source": "a control-relative gate adds no unpairedCaseRate gate, and an explicit one is checked as before",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.5,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 10
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 8,
+      "passing": 8
+     }
+    }
+   },
+   "expected": {
+    "verdict": "PASSED",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "max": 0.05
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.5,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "named unpaired gate",
+   "source": "with a control-relative gate the default unpairedCaseRate gate applies after the not-scored default, unless a min or max names it",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.5,
+        "mode": "ABSOLUTE"
+       }
+      }
+     },
+     {
+      "metric": {
+       "unpairedCaseRate": {}
+      },
+      "bound": {
+       "max": 0.5
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 10
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 8,
+      "passing": 8
+     }
+    }
+   },
+   "expected": {
+    "verdict": "PASSED",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      }
+     },
+     {
+      "metric": {
+       "unpairedCaseRate": {}
+      },
+      "bound": {
+       "max": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "explicit unpaired gate",
+   "source": "a control-relative gate adds no unpairedCaseRate gate, and an explicit one is checked as before",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.5,
+        "mode": "ABSOLUTE"
+       }
+      }
+     },
+     {
+      "metric": {
+       "unpairedCaseRate": {}
+      },
+      "bound": {
+       "max": 0.1
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 10
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 8,
+      "passing": 8
+     }
+    }
+   },
+   "expected": {
+    "verdictReasonCode": "UNPAIRED_CASE_RATE_ABOVE_MAX",
+    "verdictReason": "unpaired case rate 20% (maximum 10%)"
+   }
+  },
+  {
+   "name": "absolute gates with a control",
+   "source": "a control with only absolute gates is information only, with no default unpairedCaseRate gate",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 10
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 8,
+      "passing": 8
+     }
+    }
+   },
+   "expected": {
+    "verdict": "PASSED",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "max": 0.05
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ],
+    "controlPassRate": 1.0
+   }
+  },
+  {
+   "name": "vsControl does not replace a default",
+   "source": "only a min or max gate on a metric replaces its default, not a vsControl gate",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": -0.01,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "b",
+     "evaluators": [
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "control": {
+    "cases": [
+     {
+      "executionStatus": "COMPLETED",
+      "caseId": "a",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       },
+       {
+        "evaluatorId": "tone",
+        "label": "polite"
+       }
+      ]
+     },
+     {
+      "executionStatus": "COMPLETED",
+      "caseId": "b",
+      "evaluators": [
+       {
+        "evaluatorId": "tone",
+        "label": "polite"
+       }
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "verdictReasonCode": "NOT_SCORED_RATE_ABOVE_MAX"
+   }
+  },
+  {
+   "name": "regressed cases",
+   "source": "the paired gates fail with their own reason codes",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "regressedCases": {}
+      },
+      "bound": {
+       "max": 3.0
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 5
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 10,
+      "passing": 10
+     }
+    }
+   },
+   "expected": {
+    "verdict": "FAILED",
+    "verdictReasonCode": "REGRESSED_CASES_ABOVE_MAX",
+    "verdictReason": "regressed cases 5 (maximum 3)",
+    "decisiveCheck": {
+     "observed": 5.0
+    }
+   }
+  },
+  {
+   "name": "fixed cases fail",
+   "source": "the paired gates fail with their own reason codes",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "fixedCases": {}
+      },
+      "bound": {
+       "min": 1.0
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 5
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 10,
+      "passing": 5
+     }
+    }
+   },
+   "expected": {
+    "verdictReasonCode": "FIXED_CASES_BELOW_MIN",
+    "verdictReason": "fixed cases 0 (required at least 1)"
+   }
+  },
+  {
+   "name": "fixed cases pass",
+   "source": "the paired gates fail with their own reason codes",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "fixedCases": {}
+      },
+      "bound": {
+       "min": 1.0
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 6
+    }
+   },
+   "control": {
+    "cases": {
+     "series": {
+      "count": 10,
+      "passing": 5
+     }
+    }
+   },
+   "expected": {
+    "verdict": "PASSED"
+   }
+  },
+  {
+   "name": "control judged with the target's thresholds",
+   "source": "control cases are judged with the target's thresholds",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.5
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.6
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "control": {
+    "cases": [
+     {
+      "executionStatus": "COMPLETED",
+      "caseId": "a",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.45
+       },
+       {
+        "evaluatorId": "tone",
+        "label": "polite"
+       }
+      ],
+      "status": "PASSED"
+     }
+    ]
+   },
+   "expected": {
+    "controlPassRate": 0.0,
+    "verdict": "PASSED"
+   }
+  },
+  {
+   "name": "control did not finish",
+   "source": "a control that did not finish leaves the target without a verdict, its own metrics shown",
+   "kind": "run",
+   "declared": [
+    "correctness",
+    "tone"
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": {
+    "series": {
+     "count": 10,
+     "passing": 8
+    }
+   },
+   "controlDidNotFinish": true,
+   "expected": {
+    "verdict": "DID_NOT_FINISH",
+    "verdictReasonCode": "CONTROL_DID_NOT_FINISH",
+    "verdictReason": "the control run did not finish",
+    "checkCount": 0,
+    "summary": {
+     "passRate": 0.8
+    }
+   }
+  },
+  {
+   "name": "regressed and fixed",
+   "source": "pairing counts regressed and fixed cases over the cases judged on both sides",
+   "kind": "pair",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "target": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "b",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.5
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "c",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "d",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "control": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "b",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "c",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.5
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "regressed": 1,
+    "fixed": 1,
+    "unpairedCaseRate": 0.25
+   }
+  },
+  {
+   "name": "unscored is unpaired",
+   "source": "a case not scored on either side is unpaired, whichever side has it",
+   "kind": "pair",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "target": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "b",
+     "evaluators": [
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "c",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.5
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "control": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.5
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "b",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "c",
+     "evaluators": [
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "e",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "regressed": 0,
+    "fixed": 1,
+    "unpairedCaseRate": 0.75
+   }
+  },
+  {
+   "name": "empty",
+   "source": "a case not scored on either side is unpaired, whichever side has it",
+   "kind": "pair",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "target": [],
+   "control": [],
+   "expected": {
+    "regressed": 0,
+    "fixed": 0,
+    "unpairedCaseRate": 0.0
+   }
+  },
+  {
+   "name": "joins on caseId",
+   "source": "pairing joins on caseId alone, so a control on another dataset version pairs the ids both have",
+   "kind": "pair",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "target": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "v2-only",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "control": [
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "a",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "executionStatus": "COMPLETED",
+     "caseId": "v1-only",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "regressed": 0,
+    "fixed": 0,
+    "unpairedCaseRate": 0.6666666666666666
+   }
+  },
+  {
+   "name": "delta passRate 0.81 0.84 ABSOLUTE",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "passRate": {}
+   },
+   "target": 0.81,
+   "control": 0.84,
+   "mode": "ABSOLUTE",
+   "expected": -0.03
+  },
+  {
+   "name": "delta passRate 0.84 0.81 ABSOLUTE",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "passRate": {}
+   },
+   "target": 0.84,
+   "control": 0.81,
+   "mode": "ABSOLUTE",
+   "expected": 0.03
+  },
+  {
+   "name": "delta notScoredRate 0.02 0.01 ABSOLUTE",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "notScoredRate": {}
+   },
+   "target": 0.02,
+   "control": 0.01,
+   "mode": "ABSOLUTE",
+   "expected": -0.01
+  },
+  {
+   "name": "delta evaluatorAverage 0.9 0.8 RATIO",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "evaluatorAverage": {
+     "evaluatorId": "correctness"
+    }
+   },
+   "target": 0.9,
+   "control": 0.8,
+   "mode": "RATIO",
+   "expected": 0.125
+  },
+  {
+   "name": "delta notScoredRate 0.02 0.01 RATIO",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "notScoredRate": {}
+   },
+   "target": 0.02,
+   "control": 0.01,
+   "mode": "RATIO",
+   "expected": -1.0
+  },
+  {
+   "name": "delta passRate 0.9 0.0 RATIO",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "passRate": {}
+   },
+   "target": 0.9,
+   "control": 0.0,
+   "mode": "RATIO",
+   "expected": "+Infinity"
+  },
+  {
+   "name": "delta notScoredRate 0.1 0.0 RATIO",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "notScoredRate": {}
+   },
+   "target": 0.1,
+   "control": 0.0,
+   "mode": "RATIO",
+   "expected": "-Infinity"
+  },
+  {
+   "name": "delta passRate 0.0 0.0 RATIO",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "passRate": {}
+   },
+   "target": 0.0,
+   "control": 0.0,
+   "mode": "RATIO",
+   "expected": 0.0
+  },
+  {
+   "name": "delta passRate 0.7 0.72 ABSOLUTE",
+   "source": "the delta is signed so that positive is better, absolute or relative to the control",
+   "kind": "delta",
+   "metric": {
+    "passRate": {}
+   },
+   "target": 0.7,
+   "control": 0.72,
+   "mode": "ABSOLUTE",
+   "expected": -0.02
+  },
+  {
+   "name": "pass rate at its min",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "passRate": {}
+    },
+    "bound": {
+     "min": 0.5
+    }
+   },
+   "observed": 0.5,
+   "expected": true
+  },
+  {
+   "name": "not-scored at its max",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "notScoredRate": {}
+    },
+    "bound": {
+     "max": 0.05
+    }
+   },
+   "observed": 0.05,
+   "expected": true
+  },
+  {
+   "name": "pass rate below its min",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "passRate": {}
+    },
+    "bound": {
+     "min": 0.5
+    }
+   },
+   "observed": 0.49,
+   "expected": false
+  },
+  {
+   "name": "not-scored above its max",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "notScoredRate": {}
+    },
+    "bound": {
+     "max": 0.05
+    }
+   },
+   "observed": 0.051,
+   "expected": false
+  },
+  {
+   "name": "not-scored max, nothing observed",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "notScoredRate": {}
+    },
+    "bound": {
+     "max": 0.05
+    }
+   },
+   "observed": null,
+   "expected": true
+  },
+  {
+   "name": "pass rate min, nothing observed",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "passRate": {}
+    },
+    "bound": {
+     "min": 0.0
+    }
+   },
+   "observed": null,
+   "expected": false
+  },
+  {
+   "name": "average min, nothing observed",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "evaluatorAverage": {
+      "evaluatorId": "x"
+     }
+    },
+    "bound": {
+     "min": 0.0
+    }
+   },
+   "observed": null,
+   "expected": false
+  },
+  {
+   "name": "not-scored min, nothing observed",
+   "source": "a gate holds at its bound, and without an observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "notScoredRate": {}
+    },
+    "bound": {
+     "min": 0.0
+    }
+   },
+   "observed": null,
+   "expected": false
+  },
+  {
+   "name": "average max, nothing observed",
+   "source": "with no observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "evaluatorAverage": {
+      "evaluatorId": "x"
+     }
+    },
+    "bound": {
+     "max": 0.5
+    }
+   },
+   "observed": null,
+   "expected": false
+  },
+  {
+   "name": "pass rate max, nothing observed",
+   "source": "with no observed value only a notScoredRate max holds",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "passRate": {}
+    },
+    "bound": {
+     "max": 0.5
+    }
+   },
+   "observed": null,
+   "expected": false
+  },
+  {
+   "name": "maxScore at its limit",
+   "source": "a maxScore criterion passes at and below its limit and fails above it",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "toxicity",
+       "threshold": {
+        "maxScore": 0.2
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "case": {
+    "caseId": "k",
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "toxicity",
+      "score": 0.2
+     }
+    ]
+   },
+   "expected": {
+    "status": "PASSED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "maxScore below its limit",
+   "source": "a maxScore criterion passes at and below its limit and fails above it",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "toxicity",
+       "threshold": {
+        "maxScore": 0.2
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "case": {
+    "caseId": "k",
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "toxicity",
+      "score": 0.05
+     }
+    ]
+   },
+   "expected": {
+    "status": "PASSED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "maxScore above its limit",
+   "source": "a maxScore criterion passes at and below its limit and fails above it",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "toxicity",
+       "threshold": {
+        "maxScore": 0.2
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "case": {
+    "caseId": "k",
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "toxicity",
+      "score": 0.2001
+     }
+    ]
+   },
+   "expected": {
+    "status": "FAILED",
+    "statusReason": null
+   }
+  },
+  {
+   "name": "maxScore needs a score",
+   "source": "a maxScore criterion passes at and below its limit and fails above it",
+   "kind": "case",
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "toxicity",
+       "threshold": {
+        "maxScore": 0.2
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.5
+      }
+     }
+    ]
+   },
+   "case": {
+    "caseId": "k",
+    "executionStatus": "COMPLETED",
+    "evaluators": [
+     {
+      "evaluatorId": "toxicity",
+      "label": "Yes"
+     }
+    ]
+   },
+   "expected": {
+    "status": "NOT_SCORED",
+    "statusReason": "EVALUATOR_ERROR"
+   }
+  },
+  {
+   "name": "lower-is-better average above its max",
+   "source": "an average max gate fails with AVERAGE_ABOVE_MAX",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC",
+     "scoreDirection": "LOWER_IS_BETTER"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "toxicity"
+       }
+      },
+      "bound": {
+       "max": 0.1
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.3
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "FAILED",
+    "verdictReasonCode": "AVERAGE_ABOVE_MAX",
+    "verdictReason": "toxicity average 0.200 (maximum 0.100)"
+   }
+  },
+  {
+   "name": "lower-is-better average at its max",
+   "source": "an average max gate fails with AVERAGE_ABOVE_MAX",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC",
+     "scoreDirection": "LOWER_IS_BETTER"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "toxicity"
+       }
+      },
+      "bound": {
+       "max": 0.1
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED"
+   }
+  },
+  {
+   "name": "regressedScores by each direction",
+   "source": "regressedScores follows each evaluator's direction in the target's evaluators",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC",
+     "scoreDirection": "LOWER_IS_BETTER"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.7
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.3
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "FAILED",
+    "verdictReasonCode": "SCORE_REGRESSED",
+    "verdictReason": "2 scores were worse than the control's",
+    "decisiveCheck": {
+     "metric": {
+      "regressedScores": {}
+     },
+     "boundAbsent": true,
+     "observed": 2.0,
+     "observedByEvaluator": [
+      {
+       "evaluatorId": "correctness",
+       "count": 1
+      },
+      {
+       "evaluatorId": "toxicity",
+       "count": 1
+      }
+     ]
+    }
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "regressedScores with a maxScore criterion",
+   "source": "regressedScores follows each evaluator's direction in the target's evaluators",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC",
+     "scoreDirection": "LOWER_IS_BETTER"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "toxicity",
+       "threshold": {
+        "maxScore": 0.2
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.7
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.3
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "decisiveCheck": {
+     "observedByEvaluator": [
+      {
+       "evaluatorId": "correctness",
+       "count": 1
+      },
+      {
+       "evaluatorId": "toxicity",
+       "count": 1
+      }
+     ]
+    }
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "regressedScores ignores the control's direction",
+   "source": "regressedScores follows each evaluator's direction in the target's evaluators",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC",
+     "scoreDirection": "LOWER_IS_BETTER"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.7
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.3
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "decisiveCheck": {
+     "observedByEvaluator": [
+      {
+       "evaluatorId": "correctness",
+       "count": 1
+      },
+      {
+       "evaluatorId": "toxicity",
+       "count": 1
+      }
+     ]
+    }
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     }
+    ],
+    "declared": [
+     {
+      "evaluatorId": "correctness",
+      "ratingScale": "NUMERIC"
+     },
+     {
+      "evaluatorId": "toxicity",
+      "ratingScale": "NUMERIC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "regressedScores reads the run's direction",
+   "source": "regressedScores follows each evaluator's direction in the target's evaluators",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.7
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.3
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "decisiveCheck": {
+     "observedByEvaluator": [
+      {
+       "evaluatorId": "correctness",
+       "count": 1
+      },
+      {
+       "evaluatorId": "toxicity",
+       "count": 1
+      }
+     ]
+    }
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       },
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     }
+    ],
+    "declared": [
+     {
+      "evaluatorId": "correctness",
+      "ratingScale": "NUMERIC"
+     },
+     {
+      "evaluatorId": "toxicity",
+      "ratingScale": "NUMERIC",
+      "scoreDirection": "LOWER_IS_BETTER"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower-is-better average risen vs control",
+   "source": "vsControl on a LOWER_IS_BETTER average is positive when the average falls",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC",
+     "scoreDirection": "LOWER_IS_BETTER"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "toxicity"
+       }
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.3
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "BELOW_CONTROL",
+    "decisiveCheck": {
+     "delta": -0.1
+    }
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower-is-better average fallen vs control",
+   "source": "vsControl on a LOWER_IS_BETTER average is positive when the average falls",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "toxicity",
+     "ratingScale": "NUMERIC",
+     "scoreDirection": "LOWER_IS_BETTER"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "toxicity"
+       }
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "toxicity",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED"
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "toxicity",
+        "score": 0.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower-is-better delta ABSOLUTE",
+   "source": "vsControl on a LOWER_IS_BETTER average is positive when the average falls",
+   "kind": "delta",
+   "metric": {
+    "evaluatorAverage": {
+     "evaluatorId": "toxicity"
+    }
+   },
+   "target": 0.1,
+   "control": 0.2,
+   "mode": "ABSOLUTE",
+   "lowerIsBetter": [
+    "toxicity"
+   ],
+   "expected": 0.1
+  },
+  {
+   "name": "lower-is-better delta RATIO",
+   "source": "vsControl on a LOWER_IS_BETTER average is positive when the average falls",
+   "kind": "delta",
+   "metric": {
+    "evaluatorAverage": {
+     "evaluatorId": "toxicity"
+    }
+   },
+   "target": 0.3,
+   "control": 0.2,
+   "mode": "RATIO",
+   "lowerIsBetter": [
+    "toxicity"
+   ],
+   "expected": -0.5
+  },
+  {
+   "name": "regressedScores counts scores and labels",
+   "source": "the regressedScores gate fails on any regressed score, with its own reason code, and records the count per evaluator",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.8
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "rude"
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.7
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "FAILED",
+    "verdictReasonCode": "SCORE_REGRESSED",
+    "verdictReason": "3 scores were worse than the control's",
+    "decisiveCheck": {
+     "metric": {
+      "regressedScores": {}
+     },
+     "boundAbsent": true,
+     "observed": 3.0,
+     "observedByEvaluator": [
+      {
+       "evaluatorId": "correctness",
+       "count": 2
+      },
+      {
+       "evaluatorId": "tone",
+       "count": 1
+      }
+     ],
+     "controlObservedAbsent": true
+    }
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       },
+       {
+        "evaluatorId": "tone",
+        "label": "polite"
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "one regressed score is enough",
+   "source": "the regressedScores gate fails on any regressed score, with its own reason code, and records the count per evaluator",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.8999
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdictReason": "1 scores were worse than the control's"
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       },
+       {
+        "evaluatorId": "tone",
+        "label": "polite"
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "no regressed score passes",
+   "source": "the regressedScores gate fails on any regressed score, with its own reason code, and records the count per evaluator",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      }
+     },
+     {
+      "metric": {
+       "regressedScores": {}
+      },
+      "observed": 0.0,
+      "boundAbsent": true
+     }
+    ]
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       },
+       {
+        "evaluatorId": "tone",
+        "label": "polite"
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "regressedScores ignores cases and evaluators only one side has",
+   "source": "regressedScores adds no unpairedCaseRate gate, and a case or evaluator only one side has can't fail it",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    },
+    {
+     "evaluatorId": "helpfulness",
+     "ratingScale": "NUMERIC"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "regressedScores": {}
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "helpfulness",
+       "score": 0.1
+      }
+     ]
+    },
+    {
+     "caseId": "new",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED",
+    "checkCount": 2
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     },
+     {
+      "caseId": "old",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     }
+    ],
+    "declared": [
+     {
+      "evaluatorId": "correctness",
+      "ratingScale": "NUMERIC"
+     },
+     {
+      "evaluatorId": "tone",
+      "ratingScale": "CATEGORICAL"
+     }
+    ]
+   }
+  },
+  {
+   "name": "regressedScores holds for None",
+   "source": "without the control side a regressedScores gate isn't judged, and without a control it fails",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "regressedScores": {}
+    }
+   },
+   "observed": null,
+   "expected": false
+  },
+  {
+   "name": "regressedScores holds for 0.0",
+   "source": "without the control side a regressedScores gate isn't judged, and without a control it fails",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "regressedScores": {}
+    }
+   },
+   "observed": 0.0,
+   "expected": true
+  },
+  {
+   "name": "regressedScores holds for 1.0",
+   "source": "without the control side a regressedScores gate isn't judged, and without a control it fails",
+   "kind": "holds",
+   "gate": {
+    "metric": {
+     "regressedScores": {}
+    }
+   },
+   "observed": 1.0,
+   "expected": false
+  },
+  {
+   "name": "average vsControl over matched cases scored on both",
+   "source": "an evaluatorAverage vsControl check averages the matched cases scored on both sides",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.8
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "error": {
+        "code": "EVALUATOR_ERROR"
+       }
+      }
+     ]
+    },
+    {
+     "caseId": "new",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED",
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "correctness"
+       }
+      },
+      "observed": 0.8,
+      "controlObserved": 0.8,
+      "delta": 0.0
+     }
+    ],
+    "metrics": {
+     "correctness": {
+      "average": 0.45
+     }
+    },
+    "noDecisive": true
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.8
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.6
+       }
+      ]
+     },
+     {
+      "caseId": "old",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "average vsControl skipped when the control lacks it",
+   "source": "an evaluatorAverage vsControl check is skipped when the control lacks the evaluator or nothing compares",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    },
+    {
+     "evaluatorId": "helpfulness",
+     "ratingScale": "NUMERIC"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.0
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "helpfulness"
+       }
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "helpfulness",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED",
+    "checkCount": 2
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     }
+    ],
+    "declared": [
+     {
+      "evaluatorId": "correctness",
+      "ratingScale": "NUMERIC"
+     },
+     {
+      "evaluatorId": "tone",
+      "ratingScale": "CATEGORICAL"
+     }
+    ]
+   }
+  },
+  {
+   "name": "average vsControl skipped when nothing compares",
+   "source": "an evaluatorAverage vsControl check is skipped when the control lacks the evaluator or nothing compares",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    },
+    {
+     "evaluatorId": "helpfulness",
+     "ratingScale": "NUMERIC"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.0
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "helpfulness"
+       }
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "helpfulness",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "checkCount": 2
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       },
+       {
+        "evaluatorId": "helpfulness",
+        "error": {
+         "code": "EVALUATOR_ERROR"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "average vsControl checked when both scored",
+   "source": "an evaluatorAverage vsControl check is skipped when the control lacks the evaluator or nothing compares",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    },
+    {
+     "evaluatorId": "helpfulness",
+     "ratingScale": "NUMERIC"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "min": 0.0
+      }
+     },
+     {
+      "metric": {
+       "evaluatorAverage": {
+        "evaluatorId": "helpfulness"
+       }
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "helpfulness",
+       "score": 0.1
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "BELOW_CONTROL"
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       },
+       {
+        "evaluatorId": "helpfulness",
+        "score": 0.5
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "rates vsControl on the shared evaluators",
+   "source": "passRate and notScoredRate vsControl judge the matched cases on the shared evaluators' criteria only",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "rude"
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "error": {
+        "code": "EVALUATOR_ERROR"
+       }
+      }
+     ]
+    },
+    {
+     "caseId": "new",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.1
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "rude"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "checks": [
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "max": 0.05
+      }
+     },
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "observed": 1.0,
+      "controlObserved": 1.0,
+      "passed": true
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "observed": 0.0,
+      "passed": true
+     }
+    ]
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     }
+    ],
+    "declared": [
+     {
+      "evaluatorId": "correctness",
+      "ratingScale": "NUMERIC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rates vsControl skipped without matched cases",
+   "source": "passRate and notScoredRate vsControl judge the matched cases on the shared evaluators' criteria only",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "passRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     },
+     {
+      "metric": {
+       "notScoredRate": {}
+      },
+      "bound": {
+       "vsControl": {
+        "minDelta": 0.0,
+        "mode": "ABSOLUTE"
+       }
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "x",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "checkCount": 1
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     }
+    ],
+    "declared": [
+     {
+      "evaluatorId": "correctness",
+      "ratingScale": "NUMERIC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "regressedCases on the shared evaluators",
+   "source": "regressedCases and fixedCases judge the matched cases on the shared evaluators' criteria only",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "regressedCases": {}
+      },
+      "bound": {
+       "max": 0.0
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "rude"
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdict": "PASSED"
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       }
+      ]
+     },
+     {
+      "caseId": "b",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.5
+       }
+      ]
+     }
+    ],
+    "declared": [
+     {
+      "evaluatorId": "correctness",
+      "ratingScale": "NUMERIC"
+     }
+    ]
+   }
+  },
+  {
+   "name": "regressedCases on every evaluator",
+   "source": "regressedCases and fixedCases judge the matched cases on the shared evaluators' criteria only",
+   "kind": "run",
+   "declared": [
+    {
+     "evaluatorId": "correctness",
+     "ratingScale": "NUMERIC"
+    },
+    {
+     "evaluatorId": "tone",
+     "ratingScale": "CATEGORICAL"
+    }
+   ],
+   "rule": {
+    "caseCriteria": [
+     {
+      "evaluator": {
+       "evaluatorId": "correctness",
+       "threshold": {
+        "minScore": 0.7
+       }
+      }
+     },
+     {
+      "evaluator": {
+       "evaluatorId": "tone",
+       "threshold": {
+        "passLabels": [
+         "polite"
+        ]
+       }
+      }
+     }
+    ],
+    "gates": [
+     {
+      "metric": {
+       "regressedCases": {}
+      },
+      "bound": {
+       "max": 0.0
+      }
+     }
+    ]
+   },
+   "runStatus": "COMPLETED",
+   "cases": [
+    {
+     "caseId": "a",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "rude"
+      }
+     ]
+    },
+    {
+     "caseId": "b",
+     "executionStatus": "COMPLETED",
+     "status": "PASSED",
+     "evaluators": [
+      {
+       "evaluatorId": "correctness",
+       "score": 0.9
+      },
+      {
+       "evaluatorId": "tone",
+       "label": "polite"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "verdictReasonCode": "REGRESSED_CASES_ABOVE_MAX"
+   },
+   "control": {
+    "cases": [
+     {
+      "caseId": "a",
+      "executionStatus": "COMPLETED",
+      "status": "PASSED",
+      "evaluators": [
+       {
+        "evaluatorId": "correctness",
+        "score": 0.9
+       },
+       {
+        "evaluatorId": "tone",
+        "label": "polite"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

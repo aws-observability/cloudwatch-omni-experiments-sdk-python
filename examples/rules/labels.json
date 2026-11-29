@@ -1,0 +1,7 @@
+{
+  "name": "goal-success",
+  "minPassRate": 0.8,
+  "evaluators": [
+    {"evaluatorId": "Builtin.GoalSuccessRate", "passLabels": ["Yes"]}
+  ]
+}

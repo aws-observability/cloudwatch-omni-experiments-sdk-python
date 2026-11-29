@@ -1,0 +1,9 @@
+{
+  "name": "release",
+  "minPassRate": 0.95,
+  "maxNotScoredRate": 0.02,
+  "evaluators": [
+    {"evaluatorId": "Builtin.Correctness", "minScore": 0.8, "minAverage": 0.85},
+    {"evaluatorId": "Builtin.Helpfulness", "minScore": 0.7}
+  ]
+}

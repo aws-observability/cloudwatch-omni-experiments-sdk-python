@@ -1,0 +1,9 @@
+{
+  "url": "https://agent.example.com/invoke",
+  "request": {"template": {"prompt": "{{input}}"}},
+  "response": {"outputPath": "text"},
+  "headers": {"X-Session-Id": "{{sessionId}}"},
+  "auth": "ENV:AGENT_API_KEY",
+  "authHeader": "x-api-key",
+  "authScheme": ""
+}

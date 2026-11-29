@@ -1,0 +1,9 @@
+*.egg-info/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.coverage
+.hatch_venv/
+.env
+dist/

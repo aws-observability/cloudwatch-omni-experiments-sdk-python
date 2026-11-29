@@ -1,0 +1,6 @@
+{
+  "url": "https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/<url-encoded-runtime-arn>/invocations",
+  "request": {"template": {"prompt": "{{input}}"}},
+  "headers": {"X-Amzn-Bedrock-AgentCore-Runtime-Session-Id": "{{sessionId}}"},
+  "auth": "SIGV4:bedrock-agentcore"
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://<url-id>.lambda-url.us-east-1.on.aws/",
+  "request": {"template": {"prompt": "{{input}}", "sessionId": "{{sessionId}}"}},
+  "response": {"outputPath": "result"},
+  "auth": "SIGV4:lambda"
+}

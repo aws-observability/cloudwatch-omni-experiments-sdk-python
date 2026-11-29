@@ -1,0 +1,20 @@
+{
+  "url": "https://agent.example.com/agui",
+  "request": {
+    "template": {
+      "threadId": "{{sessionId}}",
+      "runId": "{{sessionId}}",
+      "messages": [{"id": "{{sessionId}}", "role": "user", "content": "{{input}}"}],
+      "tools": [],
+      "context": [],
+      "state": {},
+      "forwardedProps": {}
+    }
+  },
+  "response": {
+    "outputPath": "delta",
+    "eventFilter": {"field": "type", "values": ["TEXT_MESSAGE_CONTENT"]}
+  },
+  "headers": {"X-Session-Id": "{{sessionId}}"},
+  "auth": "ENV:AGENT_TOKEN"
+}
