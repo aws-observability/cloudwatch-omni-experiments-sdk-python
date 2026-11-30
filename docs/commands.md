@@ -22,12 +22,12 @@ uses the name `experiments`.
 ## Install
 
 ```bash
-git clone https://github.com/aws-observability/cloudwatch-omni-experiments-sdk-python.git
-cloudwatch-omni-experiments-sdk-python/install   # puts `experiments` in ~/.local/bin
+pip install omni-experiments
 experiments --version
 ```
 
-No build step. It needs Python 3.10 or newer on the machine; see
+Or clone the repo and run `./install`, which gives the command its own environment. It needs
+Python 3.10 or newer; see
 [GETTING-STARTED.md](../GETTING-STARTED.md#setup) for getting one, updating and uninstalling.
 
 ## Options every command takes

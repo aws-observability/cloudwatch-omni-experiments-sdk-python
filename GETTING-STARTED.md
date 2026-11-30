@@ -17,13 +17,22 @@ Start with `run`. It scores only your dataset, so you know what a run will cost.
 
 1. **Instrument your agent.** It must send OpenTelemetry/ADOT or OpenInference spans to CloudWatch,
    with `session.id` set. [2. Check your setup](#2-check-your-setup) checks this for you.
-2. **Install the CLI.** Clone the repo and run its installer, as you would `aws/install` for the
-   AWS CLI.
+2. **Install the CLI.** From PyPI, into a virtualenv or any Python 3.10+ environment:
+
+   ```bash
+   pip install omni-experiments
+   experiments --version
+   ```
+
+   That also installs the Python package (`import omni_experiments`, for the Python API).
+   **Update:** `pip install -U omni-experiments`. **Uninstall:** `pip uninstall omni-experiments`.
+
+   Or, without managing an environment, clone the repo and run its installer, as you would
+   `aws/install` for the AWS CLI:
 
    ```bash
    git clone https://github.com/aws-observability/cloudwatch-omni-experiments-sdk-python.git
    cloudwatch-omni-experiments-sdk-python/install
-   experiments --version
    ```
 
    The installer puts `experiments` in `~/.local/bin` (and tells you if that isn't on your PATH)
@@ -33,15 +42,14 @@ Start with `run`. It scores only your dataset, so you know what a run will cost.
    get it first: `mise use -g python@3.12`, `brew install python@3.12` on a Mac (which ships
    3.9), or `uv python install 3.12`.
 
-   - **Update:**
+   - **Update (installer):**
      `git -C cloudwatch-omni-experiments-sdk-python pull && cloudwatch-omni-experiments-sdk-python/install`.
      The old install keeps working until the new one is ready.
-   - **Uninstall:** `cloudwatch-omni-experiments-sdk-python/install --uninstall`.
+   - **Uninstall (installer):** `cloudwatch-omni-experiments-sdk-python/install --uninstall`.
    - **Elsewhere:** `--bin-dir DIR` and `--install-dir DIR` (for example
      `sudo cloudwatch-omni-experiments-sdk-python/install --bin-dir /usr/local/bin --install-dir /opt/omni-experiments`
      for every user on a CI host), `--python PATH` to pick the interpreter.
-   - **The Python package** (`import omni_experiments`, for the Python API): install it into
-     your own environment instead, with
+   - **The latest unreleased code:**
      `pip install "omni-experiments @ git+https://github.com/aws-observability/cloudwatch-omni-experiments-sdk-python.git"`.
 
 3. **Set your credentials.** They come from the usual AWS chain, so a profile is enough:

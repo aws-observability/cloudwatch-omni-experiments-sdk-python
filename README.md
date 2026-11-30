@@ -8,8 +8,7 @@ Datasets and evaluators are AgentCore's. The agent runs on AgentCore Runtime or 
 endpoint.
 
 ```bash
-git clone https://github.com/aws-observability/cloudwatch-omni-experiments-sdk-python.git
-cloudwatch-omni-experiments-sdk-python/install   # puts `experiments` in ~/.local/bin
+pip install omni-experiments   # the `experiments` CLI and the omni_experiments package
 
 export AWS_PROFILE=<profile>
 
@@ -109,11 +108,10 @@ carries on); a second Ctrl-C exits `130` at once. Ctrl-C during any other comman
 - **An instrumented agent.** AgentCore scores the agent's own spans (ADOT/OpenTelemetry or
   OpenInference), with `session.id` set. An uninstrumented agent's cases come back
   `SPANS_MISSING`.
-- **Python 3.10 or newer on the machine.** `./install` finds one (on PATH, or a mise, uv,
-  pyenv or Homebrew install) and gives the command its own environment, so there is no pip or
-  venv step. See [GETTING-STARTED.md](GETTING-STARTED.md#setup) for
-  updating, uninstalling and the Python package, and [DEVELOPMENT.md](DEVELOPMENT.md) to work
-  on the SDK.
+- **Python 3.10 or newer.** `pip install omni-experiments` into any environment, or clone this
+  repo and run `./install`, which gives the command its own environment. See
+  [GETTING-STARTED.md](GETTING-STARTED.md#setup) for updating and uninstalling, and
+  [DEVELOPMENT.md](DEVELOPMENT.md) to work on the SDK.
 
 ## Development
 
